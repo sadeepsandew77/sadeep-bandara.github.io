@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sadeep Bandara — Software Engineer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0b0d11;
+      --surface:   #13161c;
+      --border:    #1f2330;
+      --accent:    #00e5ff;
+      --accent2:   #7c3aed;
+      --text:      #e8eaf0;
+      --muted:     #7a7f94;
+      --mono:      'JetBrains Mono', monospace;
+      --sans:      'Space Grotesk', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 5vw;
+      background: rgba(11,13,17,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: var(--mono);
+      color: var(--accent);
+      font-size: 1rem;
+      letter-spacing: 0.05em;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 7rem 5vw 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-grid-bg {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 60px 60px;
+      opacity: 0.35;
+    }
+    .hero-glow {
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,229,255,0.08) 0%, transparent 70%);
+      top: -100px; right: -100px;
+      pointer-events: none;
+    }
+    .hero-content { position: relative; max-width: 800px; }
+    .hero-tag {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--accent);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .hero-tag::before { content: '> '; opacity: 0.5; }
+    h1 {
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+    .name-highlight {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-subtitle {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 560px;
+      margin-bottom: 2.5rem;
+      line-height: 1.8;
+    }
+    .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.75rem 1.6rem;
+      border-radius: 6px;
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--bg);
+      border: none;
+    }
+    .btn-primary:hover { background: #00bcd4; transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+    /* ─── SECTIONS ─── */
+    section { padding: 6rem 5vw; }
+    .section-label {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 3rem;
+    }
+    .divider {
+      width: 40px; height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      margin-bottom: 3rem;
+    }
+
+    /* ─── ABOUT ─── */
+    #about { background: var(--surface); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .about-text p { color: var(--muted); margin-bottom: 1rem; line-height: 1.9; }
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .stat-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+      text-align: center;
+      transition: border-color 0.2s;
+    }
+    .stat-card:hover { border-color: var(--accent); }
+    .stat-num {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--accent);
+      font-family: var(--mono);
+    }
+    .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.25rem; }
+
+    /* ─── SKILLS ─── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+      transition: all 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .skill-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      transform: scaleX(0);
+      transition: transform 0.3s;
+    }
+    .skill-card:hover::before { transform: scaleX(1); }
+    .skill-card:hover { border-color: #2a2f42; transform: translateY(-3px); }
+    .skill-icon { font-size: 1.6rem; margin-bottom: 0.75rem; }
+    .skill-name { font-weight: 600; margin-bottom: 0.5rem; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.75rem; }
+    .tag {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      background: rgba(0,229,255,0.08);
+      color: var(--accent);
+      border: 1px solid rgba(0,229,255,0.2);
+    }
+
+    /* ─── EXPERIENCE ─── */
+    #experience { background: var(--surface); }
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before {
+      content: '';
+      position: absolute; left: 0; top: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--accent), var(--accent2), transparent);
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 3rem;
+      padding-left: 1.5rem;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute; left: -2rem;
+      top: 0.4rem;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px rgba(0,229,255,0.6);
+      transform: translateX(-50%);
+    }
+    .timeline-period {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+    .timeline-role { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.2rem; }
+    .timeline-company { color: var(--muted); font-size: 0.9rem; margin-bottom: 0.75rem; }
+    .timeline-desc { color: var(--muted); font-size: 0.9rem; }
+    .timeline-desc li { margin-bottom: 0.4rem; list-style: none; padding-left: 1rem; position: relative; }
+    .timeline-desc li::before { content: '→'; position: absolute; left: -0.2rem; color: var(--accent); font-size: 0.8rem; }
+
+    /* ─── EDUCATION ─── */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .edu-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.8rem;
+      transition: all 0.25s;
+    }
+    .edu-card:hover { border-color: var(--accent2); transform: translateY(-3px); }
+    .edu-degree { font-weight: 600; font-size: 1rem; margin-bottom: 0.4rem; }
+    .edu-school { color: var(--accent); font-size: 0.88rem; margin-bottom: 0.4rem; }
+    .edu-year { font-family: var(--mono); color: var(--muted); font-size: 0.78rem; }
+    .edu-result { margin-top: 0.75rem; font-size: 0.85rem; color: var(--muted); }
+
+    /* ─── CONTACT ─── */
+    #contact { background: var(--surface); text-align: center; }
+    .contact-inner { max-width: 600px; margin: 0 auto; }
+    .contact-inner p { color: var(--muted); margin-bottom: 2.5rem; }
+    .contact-links {
+      display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap;
+    }
+    .contact-link {
+      display: flex; align-items: center; gap: 0.6rem;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      padding: 0.75rem 1.2rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+    .contact-link:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      text-align: center;
+      padding: 2rem 5vw;
+      color: var(--muted);
+      font-size: 0.8rem;
+      border-top: 1px solid var(--border);
+      font-family: var(--mono);
+    }
+
+    /* ─── ANIMATIONS ─── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .nav-links { display: none; }
+      .hero-ctas { flex-direction: column; }
+      .btn { justify-content: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fade-in { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">sadeep.dev</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content fade-in">
+    <p class="hero-tag">Software Engineering Professional · Colombo, Sri Lanka</p>
+    <h1>
+      Hi, I'm<br>
+      <span class="name-highlight">Sadeep Bandara</span>
+    </h1>
+    <p class="hero-subtitle">
+      Software Engineering professional with 2+ years in ERP & Hospital Information Management Systems.
+      I bridge the gap between clinical workflows and enterprise technology —
+      currently pursuing a B.Sc. (Hons) in Software Engineering at OUSL.
+    </p>
+    <div class="hero-ctas">
+      <a href="#experience" class="btn btn-primary">View My Work</a>
+      <a href="#contact" class="btn btn-outline">Get In Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">01 / About</div>
+  <div class="section-title">Who I Am</div>
+  <div class="divider"></div>
+  <div class="about-grid">
+    <div class="about-text fade-in">
+      <p>
+        I'm a Software Engineering professional based in Colombo, Sri Lanka, with hands-on experience
+        deploying and supporting enterprise systems in live healthcare environments. My work at Thinkcube Systems
+        has taken me through the full lifecycle of HIMS implementation — from requirements gathering and
+        functional testing to on-site deployment and stakeholder training.
+      </p>
+      <p>
+        I thrive in cross-functional environments where I can connect technical teams with real-world users.
+        I'm comfortable coordinating with clinical doctors, hospital administrators, and offshore development
+        teams to ensure smooth, reliable system rollouts.
+      </p>
+      <p>
+        Outside of work, I'm building my academic foundation through a part-time honours degree and staying
+        sharp with programming in Python, JavaScript, and C. I'm open to international relocation and
+        excited about new challenges.
+      </p>
+    </div>
+    <div class="about-stats fade-in">
+      <div class="stat-card">
+        <div class="stat-num">2+</div>
+        <div class="stat-label">Years of Experience</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">HIMS</div>
+        <div class="stat-label">Specialist Domain</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">ERP</div>
+        <div class="stat-label">Systems Implemented</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">2029</div>
+        <div class="stat-label">B.Sc. Expected</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">02 / Skills</div>
+  <div class="section-title">What I Bring</div>
+  <div class="divider"></div>
+  <div class="skills-grid">
+    <div class="skill-card fade-in">
+      <div class="skill-icon">💻</div>
+      <div class="skill-name">Programming</div>
+      <p style="color:var(--muted);font-size:0.88rem;">Writing clean, functional code across multiple languages.</p>
+      <div class="skill-tags">
+        <span class="tag">Python</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">C</span>
+      </div>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-icon">🗄️</div>
+      <div class="skill-name">Database Management</div>
+      <p style="color:var(--muted);font-size:0.88rem;">Designing and querying relational databases for enterprise systems.</p>
+      <div class="skill-tags">
+        <span class="tag">MySQL</span>
+        <span class="tag">Data Modeling</span>
+      </div>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-icon">🏥</div>
+      <div class="skill-name">HIMS & ERP Systems</div>
+      <p style="color:var(--muted);font-size:0.88rem;">End-to-end implementation, configuration, and support of enterprise solutions.</p>
+      <div class="skill-tags">
+        <span class="tag">HIMS</span>
+        <span class="tag">ERP</span>
+        <span class="tag">Deployment</span>
+      </div>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-icon">🔍</div>
+      <div class="skill-name">Quality Assurance</div>
+      <p style="color:var(--muted);font-size:0.88rem;">Functional testing, defect tracking, and pre-deployment validation.</p>
+      <div class="skill-tags">
+        <span class="tag">QA Testing</span>
+        <span class="tag">Defect Reporting</span>
+      </div>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-icon">📋</div>
+      <div class="skill-name">Requirements & Analysis</div>
+      <p style="color:var(--muted);font-size:0.88rem;">Translating clinical workflows into clear technical specifications.</p>
+      <div class="skill-tags">
+        <span class="tag">Requirements Gathering</span>
+        <span class="tag">System Analysis</span>
+      </div>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-icon">🤝</div>
+      <div class="skill-name">Stakeholder Management</div>
+      <p style="color:var(--muted);font-size:0.88rem;">Coordinating across clinical, administrative, and offshore technical teams.</p>
+      <div class="skill-tags">
+        <span class="tag">Communication</span>
+        <span class="tag">Training</span>
+        <span class="tag">Coordination</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">03 / Experience</div>
+  <div class="section-title">My Career Path</div>
+  <div class="divider"></div>
+  <div class="timeline">
+
+    <div class="timeline-item fade-in">
+      <div class="timeline-period">Sep 2025 — Present</div>
+      <div class="timeline-role">Software Engineering Assistant</div>
+      <div class="timeline-company">Thinkcube Systems (Pvt) Ltd · Colombo, Sri Lanka</div>
+      <ul class="timeline-desc">
+        <li>Provide ongoing technical support and troubleshooting for ERP and HIMS solutions in a live hospital environment.</li>
+        <li>Collaborate with senior engineers on software deployment, configuration, and QA across multiple HIMS modules.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item fade-in">
+      <div class="timeline-period">Dec 2024 — May 2025</div>
+      <div class="timeline-role">Engineering Assistant</div>
+      <div class="timeline-company">Thinkcube Systems (Pvt) Ltd · HIMS @ University Hospital KDU, Werahera</div>
+      <ul class="timeline-desc">
+        <li>Executed functional testing and QA across multiple HIMS modules, identifying defects prior to deployment.</li>
+        <li>Configured and deployed HIMS across laboratory machines hospital-wide with minimal downtime.</li>
+        <li>Coordinated implementation with hospital staff, consultants, and clinical doctors to align rollout with operations.</li>
+        <li>Diagnosed and resolved system issues in partnership with senior engineers to support timely incident resolution.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item fade-in">
+      <div class="timeline-period">May 2024 — Nov 2024</div>
+      <div class="timeline-role">Implementation Intern</div>
+      <div class="timeline-company">Thinkcube Systems (Pvt) Ltd · HIMS @ University Hospital KDU, Werahera</div>
+      <ul class="timeline-desc">
+        <li>Conducted system study and workflow analysis to define HIMS functional requirements for hospital operations.</li>
+        <li>Trained hospital staff on system usage, significantly improving end-user adoption rates.</li>
+        <li>Gathered and documented requirements from end-users, translating clinical workflows into actionable specifications.</li>
+        <li>Coordinated between local stakeholders and an offshore development team to facilitate cross-border delivery.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">04 / Education</div>
+  <div class="section-title">Academic Background</div>
+  <div class="divider"></div>
+  <div class="edu-grid">
+    <div class="edu-card fade-in">
+      <div class="edu-degree">Bachelor (Hons) in Software Engineering</div>
+      <div class="edu-school">The Open University of Sri Lanka</div>
+      <div class="edu-year">Dec 2024 – Present · Expected 2029</div>
+      <div class="edu-result">Pursuing part-time while working full-time in the industry.</div>
+    </div>
+    <div class="edu-card fade-in">
+      <div class="edu-degree">G.C.E. Advanced Level — Technology Stream</div>
+      <div class="edu-school">Mayurapadha Central College, Narammala</div>
+      <div class="edu-year">2023 / 2024</div>
+      <div class="edu-result">Results: 1C, 2S passes</div>
+    </div>
+    <div class="edu-card fade-in">
+      <div class="edu-degree">G.C.E. Ordinary Level</div>
+      <div class="edu-school">Mayurapadha Central College, Narammala</div>
+      <div class="edu-year">2020</div>
+      <div class="edu-result">Results: 7A passes, 1B, 1C — Outstanding performance.</div>
+    </div>
+  </div>
+
+  <!-- Certifications -->
+  <div style="margin-top:3rem;">
+    <div class="section-label" style="margin-bottom:1rem;">Certifications & Achievements</div>
+    <div class="edu-grid">
+      <div class="edu-card fade-in">
+        <div class="skill-icon">🎖️</div>
+        <div class="edu-degree">Annual Assessment National Cadet</div>
+        <div class="edu-school">NCC Training Centre, Rantanbe</div>
+        <div class="edu-year">2019</div>
+      </div>
+      <div class="edu-card fade-in">
+        <div class="skill-icon">♟️</div>
+        <div class="edu-degree">Merit Certificate — Inter-School Chess</div>
+        <div class="edu-school">Inter-School Chess Championship</div>
+        <div class="edu-year">2015</div>
+      </div>
+      <div class="edu-card fade-in">
+        <div class="skill-icon">⚽</div>
+        <div class="edu-degree">1st Place — Football</div>
+        <div class="edu-school">School Sports Meet</div>
+        <div class="edu-year">2020</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-label" style="text-align:center;margin-bottom:0.5rem;">05 / Contact</div>
+    <div class="section-title">Let's Connect</div>
+    <div class="divider" style="margin:0 auto 2rem;"></div>
+    <p>
+      I'm open to new opportunities, collaborations, and international roles.
+      Feel free to reach out via email or LinkedIn — I'd love to hear from you.
+    </p>
+    <div class="contact-links">
+      <a href="mailto:sadeepsandew777@gmail.com" class="contact-link">
+        📧 sadeepsandew777@gmail.com
+      </a>
+      <a href="tel:+94710610280" class="contact-link">
+        📞 +94 71 061 0280
+      </a>
+      <a href="https://linkedin.com/in/sadeep-bandara777" class="contact-link" target="_blank">
+        🔗 linkedin.com/in/sadeep-bandara777
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 S.M. Sadeep Sandew Bandara · Built with HTML & CSS · Colombo, Sri Lanka</p>
+</footer>
+
+<script>
+  // Scroll-triggered fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) {
+        el.target.classList.add('visible');
+        observer.unobserve(el.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Trigger hero immediately
+  document.querySelectorAll('#hero .fade-in').forEach(el => el.classList.add('visible'));
+</script>
+</body>
+</html>
